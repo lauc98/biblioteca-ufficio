@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>La Biblioteca - Ufficio</title>
+
+    <!-- Collegamento al foglio di stile -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <div>
+                <h1>📚 La Biblioteca</h1>
+                <p>Un posto dove condividere libri e idee.</p>
+            </div>
+
+            <button id="btn-aggiungi" class="btn-primary">
+                + Aggiungi un libro
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Riepilogo della biblioteca -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <span id="totale-libri">0</span>
+                <p>Libri totali</p>
+            </div>
+
+            <div class="stat-card">
+                <span id="libri-disponibili">0</span>
+                <p>Disponibili</p>
+            </div>
+
+            <div class="stat-card">
+                <span id="libri-prestati">0</span>
+                <p>In prestito</p>
+            </div>
+
+        </section>
+
+        <!-- Elenco dei libri -->
+        <section class="library">
+
+            <div class="library-header">
+                <h2>I nostri libri</h2>
+
+                <input
+                    type="text"
+                    id="ricerca"
+                    placeholder="Cerca un libro o un autore..."
+                >
+            </div>
+
+            <div class="filters">
+                <button class="filter active" data-filter="tutti">
+                    Tutti
+                </button>
+
+                <button class="filter" data-filter="disponibile">
+                    Disponibili
+                </button>
+
+                <button class="filter" data-filter="prestito">
+                    In prestito
+                </button>
+            </div>
+
+            <!-- Qui JavaScript inserirà le schede dei libri -->
+            <div id="lista-libri" class="books-grid">
+
+                <p>Caricamento della biblioteca...</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Finestra per aggiungere un libro -->
+    <div id="modal-aggiungi" class="modal hidden">
+
+        <div class="modal-content">
+
+            <h2>Aggiungi un libro</h2>
+
+            <form id="form-libro">
+
+                <label for="titolo">Titolo *</label>
+                <input type="text" id="titolo" required>
+
+                <label for="autore">Autore</label>
+                <input type="text" id="autore">
+
+                <label for="proprietario">Chi mette a disposizione il libro? *</label>
+                <input type="text" id="proprietario" required>
+
+                <label for="immagine">Immagine copertina (facoltativa)</label>
+                <input type="url" id="immagine">
+
+                <div class="modal-buttons">
+
+                    <button type="button" id="btn-annulla">
+                        Annulla
+                    </button>
+
+                    <button type="submit" class="btn-primary">
+                        Aggiungi alla biblioteca
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Libreria Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Nostro JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
